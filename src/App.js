@@ -1,23 +1,26 @@
-import logo from './logo.svg';
-import './App.css';
+import { useContext } from "react";
+import { FavoritesContext } from "./context/FavoritesContext";
+import { Link, Routes, Route } from "react-router-dom";
+import "./App.css";
+import UsersPage from "./pages/UsersPage";
+import FavoritesPage from "./pages/FavoritesPage";
 
 function App() {
+
+  const { favorites } = useContext(FavoritesContext);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+<div className="header">
+  <Link className="header__link" to="/">Users</Link>
+  <Link className="header__link" to="/favorites">
+    Favorites ({favorites.length})
+  </Link>
+
+      <Routes>
+        <Route path="/" element={<UsersPage />} />
+        <Route path="/favorites" element={<FavoritesPage />} />
+      </Routes>
+
     </div>
   );
 }

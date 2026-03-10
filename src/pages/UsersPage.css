@@ -1,0 +1,25 @@
+.filters {
+  margin-bottom: 30px;
+}
+
+.filters__input {
+  padding: 10px 12px;
+  margin-right: 12px;
+  border-radius: 10px;
+  border: 1px solid rgb(214, 210, 203);
+  width: 180px;
+  background: white;
+  transition: 0.2s;
+}
+
+.filters__input:focus {
+  outline: none;
+  border-color: rgb(151, 151, 243);
+  box-shadow: 0 0 0 2px gray;
+}
+
+.users {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px,1fr));
+  gap: 25px;
+}
